@@ -1,1 +1,0 @@
-Rougelike - is a rougelike game of a warrior exploring a dungeon like maze, while fighting enemies and securing loot.
