@@ -1,9 +1,6 @@
 #pragma once
 #include "SFML/Graphics.hpp"
 #include "SFML/Audio.hpp"
-#include "Platform.h"
-#include "Ball.h"
-#include "Boxes.hpp"
 
 namespace ArkanoidGame
 {
@@ -26,10 +23,6 @@ namespace ArkanoidGame
 		sf::SoundBuffer gameOverSoundBuffer;
 
 		// Game data
-		Platform platform;
-		Ball ball;
-		Boxes boxes;
-		Buffs buffs;
 
 		// UI data
 		sf::Text scoreText;

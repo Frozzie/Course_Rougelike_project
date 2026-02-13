@@ -17,29 +17,10 @@ namespace ArkanoidGame
 			Application::Instance().GetGame().SwitchStateTo(GameStateType::Playing);
 			};
 		
-		const bool isInfiniteApples = Application::Instance().GetGame().IsEnableOptions(GameOptions::InfiniteApples);
-		MenuItem optionsInfiniteApplesItem;
-		optionsInfiniteApplesItem.text.setString("Infinite Apples: " + std::string(isInfiniteApples ? "On" : "Off"));
-		optionsInfiniteApplesItem.text.setFont(font);
-		optionsInfiniteApplesItem.text.setCharacterSize(24);
-		optionsInfiniteApplesItem.onPressCallback = [](MenuItem& item) {
-			Game& game = Application::Instance().GetGame();
-			bool newOptionValue = !game.IsEnableOptions(GameOptions::InfiniteApples);
-			game.SetOption(GameOptions::InfiniteApples, newOptionValue);
-			item.text.setString("Infinite Apples: " + std::string(newOptionValue ? "On" : "Off"));
-			};
-
-		const bool isWithAcceleration = Application::Instance().GetGame().IsEnableOptions(GameOptions::WithAcceleration);
-		MenuItem optionsWithAccelerationItem;
-		optionsWithAccelerationItem.text.setString("With Acceleration: " + std::string(isWithAcceleration ? "On" : "Off"));
-		optionsWithAccelerationItem.text.setFont(font);
-		optionsWithAccelerationItem.text.setCharacterSize(24);
-		optionsWithAccelerationItem.onPressCallback = [](MenuItem& item) {
-			Game& game = Application::Instance().GetGame();
-			bool newOptionValue = !game.IsEnableOptions(GameOptions::WithAcceleration);
-			game.SetOption(GameOptions::WithAcceleration, newOptionValue);
-			item.text.setString("With Acceleration: " + std::string(newOptionValue ? "On" : "Off"));
-			};
+		MenuItem WIP;
+		WIP.text.setString("Work in progress");
+		WIP.text.setFont(font);
+		WIP.text.setCharacterSize(24);
 
 		MenuItem options;
 		options.text.setString("Options");
@@ -52,8 +33,7 @@ namespace ArkanoidGame
 		options.childrenOrientation = Orientation::Vertical;
 		options.childrenAlignment = Alignment::Middle;
 		options.childrenSpacing = 10.f;
-		options.childrens.push_back(optionsInfiniteApplesItem);
-		options.childrens.push_back(optionsWithAccelerationItem);
+		options.childrens.push_back(WIP);
 		
 		MenuItem recordsItem;
 		recordsItem.text.setString("Records");
@@ -94,7 +74,7 @@ namespace ArkanoidGame
 		exitGameItem.childrens.push_back(noItem);
 
 		MenuItem mainMenu;
-		mainMenu.hintText.setString("Arkanoid Game");
+		mainMenu.hintText.setString("Rougelike");
 		mainMenu.hintText.setFont(font);
 		mainMenu.hintText.setCharacterSize(48);
 		mainMenu.hintText.setFillColor(sf::Color::Red);
