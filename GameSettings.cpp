@@ -6,7 +6,7 @@
 #include <assert.h>
 #include <windows.h>
 
-namespace ArkanoidGame
+namespace Rougelike
 {
 	// Resources path
 	const std::string RESOURCES_PATH = "Resources/";

@@ -8,7 +8,7 @@
 #include <assert.h>
 
 
-namespace ArkanoidGame
+namespace Rougelike
 {
 	GameState::GameState(GameStateType type, bool isExclusivelyVisible)
 		: type(type)

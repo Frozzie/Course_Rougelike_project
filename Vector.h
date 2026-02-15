@@ -1,6 +1,6 @@
 #pragma once
 
-namespace ArkanoidGame
+namespace Rougelike
 {
 	template<typename T>
 	class Vector2D

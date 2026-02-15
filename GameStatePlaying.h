@@ -2,7 +2,7 @@
 #include "SFML/Graphics.hpp"
 #include "SFML/Audio.hpp"
 
-namespace ArkanoidGame
+namespace Rougelike
 {
 	class Game;
 

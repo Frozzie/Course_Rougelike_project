@@ -5,7 +5,7 @@
 #include "Application.h"
 
 
-using namespace ArkanoidGame;
+using namespace Rougelike;
 
 int main()
 {

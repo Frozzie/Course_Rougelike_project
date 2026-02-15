@@ -2,7 +2,7 @@
 #include "Application.h"
 #include <cstdlib>
 
-namespace ArkanoidGame
+namespace Rougelike
 {
 	Application& Application::Instance()
 	{

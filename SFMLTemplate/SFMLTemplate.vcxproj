@@ -158,29 +158,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="apples.cpp" />
-    <ClCompile Include="Audio_handler.cpp" />
-    <ClCompile Include="collide_detect.cpp" />
-    <ClCompile Include="draw_game.cpp" />
     <ClCompile Include="GameMain.cpp" />
-    <ClCompile Include="init_game.cpp" />
-    <ClCompile Include="LeaderBoard.cpp" />
-    <ClCompile Include="Menue.cpp" />
-    <ClCompile Include="player.cpp" />
-    <ClCompile Include="reset_game.cpp" />
-    <ClCompile Include="rocks.cpp" />
-    <ClCompile Include="Settings.cpp" />
-    <ClCompile Include="text.cpp" />
-    <ClCompile Include="Update_game.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="Audio_handler.hpp" />
-    <ClInclude Include="Header.h" />
-    <ClInclude Include="LeaderBoard.hpp" />
-    <ClInclude Include="Menue.hpp" />
-    <ClInclude Include="Rocks.hpp" />
-    <ClInclude Include="Settings.hpp" />
-    <ClInclude Include="sortingAlgorithm.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -1,7 +1,7 @@
 #include "Menu.h"
 #include <assert.h>
 
-namespace ArkanoidGame
+namespace Rougelike
 {
 	void Menu::Init(const MenuItem& item)
 	{

@@ -5,7 +5,7 @@
 #include <functional>
 
 
-namespace ArkanoidGame
+namespace Rougelike
 {
 	struct MenuItem
 	{

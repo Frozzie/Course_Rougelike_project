@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 
-namespace ArkanoidGame
+namespace Rougelike
 {
 	// Resources path
 	extern const std::string RESOURCES_PATH;
