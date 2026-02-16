@@ -1,10 +1,8 @@
+
 #include "GameStatePlaying.h"
 #include "Application.h"
 #include "Game.h"
-#include "Boxes.hpp"
 #include "Text.h"
-#include "Buffs.h"
-#include "Ball.h"
 #include <assert.h>
 #include <sstream>
 
@@ -26,15 +24,10 @@ namespace ArkanoidGame
 		scoreText.setFillColor(sf::Color::Yellow);
 
 		inputHintText.setFont(font);
-		inputHintText.setCharacterSize(24);
-		inputHintText.setFillColor(sf::Color::White);
-		inputHintText.setString("Use arrow keys to move, ESC to pause");
+		inputHintText.setCharacterSize(50);
+		inputHintText.setFillColor(sf::Color::Red);
+		inputHintText.setString("Not done.");
 		inputHintText.setOrigin(GetTextOrigin(inputHintText, { 1.f, 0.f }));
-
-		platform.Init();
-		ball.Init();
-		boxes.Gen();
-		buffs.Init();
 		
 
 		// Init sounds
@@ -47,52 +40,24 @@ namespace ArkanoidGame
 		{
 			if (event.key.code == sf::Keyboard::Escape)
 			{
-				Application::Instance().GetGame().PushState(GameStateType::ExitDialog, false);
+				Application::Instance().GetGame().SwitchStateTo(GameStateType::MainMenu); //PushState(GameStateType::ExitDialog, false) - pause menue
 			}
 		}
 	}
 
 	void GameStatePlayingData::Update(float timeDelta)
 	{
-		platform.Update(timeDelta);
-		ball.Update(timeDelta);
-		buffs.Update(timeDelta);
-
-		bool isCollision = platform.CheckCollisionWithBall(ball);
-		if (isCollision) 
-		{
-			ball.ReboundFromPlatform();
-		}
-
-		isCollision = platform.CheckCollisionWithBuff(buffs.buff);
-		if (isCollision)
-		{
-			buffs.collect();
-			if (buffs.buff.type == 1)
-			{
-				platform.upd_size();
-			}
-			else if (buffs.buff.type == 2)
-			{
-				ball.upd_size();
-			}
-		}
 		
-		ball.CollisionWithBox(boxes, buffs);
-		
+		//if (isGameFinished)
+		//{
+		//	gameOverSound.play();
+		//	
+		//	Game& game = Application::Instance().GetGame();
 
-		const bool isGameFinished = !isCollision && ball.GetPosition().y > platform.GetRect().top;
-		
-		if (isGameFinished)
-		{
-			gameOverSound.play();
-			
-			Game& game = Application::Instance().GetGame();
-
-			// Find player in records table and update his score
-			//game.UpdateRecord(PLAYER_NAME, numEatenApples);
-			game.PushState(GameStateType::GameOver, false);
-		}
+		//	// Find player in records table and update his score
+		//	//game.UpdateRecord(PLAYER_NAME, numEatenApples);
+		//	game.PushState(GameStateType::GameOver, false);
+		//}
 
 	}
 
@@ -102,17 +67,13 @@ namespace ArkanoidGame
 		window.draw(background);
 
 		// Draw game objects
-		platform.Draw(window);
-		ball.Draw(window);
-		boxes.Draw(window);
-		buffs.Draw(window);
 
 		scoreText.setOrigin(GetTextOrigin(scoreText, { 0.f, 0.f }));
 		scoreText.setPosition(10.f, 10.f);
 		window.draw(scoreText);
 
 		sf::Vector2f viewSize = window.getView().getSize();
-		inputHintText.setPosition(viewSize.x - 10.f, 10.f);
+		inputHintText.setPosition(500.f, 200.f);
 		window.draw(inputHintText);
 	}
 }
