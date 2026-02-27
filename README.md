@@ -1,1 +1,3 @@
-Rougelike - is a rougelike game of a warrior exploring a dungeon like maze, while fighting enemies and securing loot.
+Roguelike - это простой учебный 2д рогалик.
+Игрок бегает по случайно сгенерированному лабиринту, убивает монстров и собирает лут.
+Сделаем в рамках этого проекта также простой 2д движок.

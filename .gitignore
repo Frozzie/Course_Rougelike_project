@@ -1,5 +1,5 @@
 .vs/
 **/x64/
-*.vcxproj
+**/x86/
 *.vcxproj.filters
-*.vcxproj.users
+*.vcxproj.user

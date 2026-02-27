@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "XYZRoguelike\\XYZRoguelike.vcxproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "XYZEngine\\XYZEngine.vcxproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
