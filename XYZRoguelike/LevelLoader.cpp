@@ -46,7 +46,7 @@ namespace XYZRoguelike {
 				int x = 0;
 				for (char c : line) {
 					if (c != ' ') {
-						levels.back().m_blocks.emplace_back(std::make_pair(sf::Vector2i{ x, y }, CharToBlockType(c)));
+						//levels.back().m_blocks.emplace_back(std::make_pair(sf::Vector2i{ x, y }, CharToBlockType(c)));
 					}
 					++x;
 				}
