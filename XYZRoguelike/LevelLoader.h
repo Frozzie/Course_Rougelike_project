@@ -1,5 +1,8 @@
 #pragma once
 
+#include "Block.h"
+#include "ThreeHitBlock.h"
+
 #include <vector>
 #include <string>
 #include <memory>
@@ -14,7 +17,7 @@ namespace XYZRoguelike {
 	};
 
 	struct Level {
-		//std::vector<std::pair<sf::Vector2i, BlockType>> m_blocks;
+		std::vector<std::pair<sf::Vector2i, BlockType>> m_blocks;
 	};
 
 	class LevelLoader final
