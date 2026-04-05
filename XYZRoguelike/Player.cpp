@@ -1,9 +1,6 @@
+
 #include "Player.h"
-#include <ResourceSystem.h>
-#include <SpriteColliderComponent.h>
-#include <MovementComponent.h>
-#include <SpriteDirectionComponent.h>
-#include <SpriteMovementAnimationComponent.h>
+
 
 namespace XYZRoguelike
 {
@@ -12,6 +9,7 @@ namespace XYZRoguelike
 		gameObject = XYZEngine::GameWorld::Instance()->CreateGameObject("Player");
 		auto transform = gameObject->GetComponent<XYZEngine::TransformComponent>();
 		transform->SetWorldPosition(position);
+
 
 		auto renderer = gameObject->AddComponent<XYZEngine::SpriteRendererComponent>();
 		renderer->SetTexture(*XYZEngine::ResourceSystem::Instance()->GetTextureMapElementShared("player", 0));
@@ -30,11 +28,16 @@ namespace XYZRoguelike
 
 		auto rigidbody = gameObject->AddComponent<XYZEngine::RigidbodyComponent>();
 		rigidbody->SetKinematic(false);
-
+		
 		auto collider = gameObject->AddComponent<XYZEngine::SpriteColliderComponent>();
 
 		auto animator = gameObject->AddComponent<XYZEngine::SpriteMovementAnimationComponent>();
 		animator->Initialize("player", 6.f);
+
+		auto HP = gameObject->AddComponent<XYZEngine::HealthManager>();
+		
+		//HP->Health_set(100);
+		//HP->Armor_set(50);
 	}
 
 	XYZEngine::GameObject* Player::GetGameObject()

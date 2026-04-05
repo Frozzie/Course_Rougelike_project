@@ -43,11 +43,11 @@ namespace XYZEngine
 		delete deletingTexure;
 	}
 
-	void ResourceSystem::LoadTextureMap(const std::string& name, std::string sourcePath, sf::Vector2u elementPixelSize, int totalElements, bool isSmooth)
+	int ResourceSystem::LoadTextureMap(const std::string& name, std::string sourcePath, sf::Vector2u elementPixelSize, int totalElements, bool isSmooth)
 	{
 		if (textureMaps.find(name) != textureMaps.end())
 		{
-			return;
+			return -1;
 		}
 
 		sf::Texture textureMap;
@@ -84,25 +84,31 @@ namespace XYZEngine
 
 			textureMaps.emplace(name, *textureMapElements);
 		}
+
+		return 0;
 	}
+
 	const sf::Texture* ResourceSystem::GetTextureMapElementShared(const std::string& name, int elementIndex) const
 	{
 		auto textureMap = textureMaps.find(name);
 		auto textures = textureMap->second;
 		return textures[elementIndex];
 	}
+
 	sf::Texture* ResourceSystem::GetTextureMapElementCopy(const std::string& name, int elementIndex) const
 	{
 		auto textureMap = textureMaps.find(name);
 		auto textures = textureMap->second;
 		return new sf::Texture(*textures[elementIndex]);
 	}
+
 	int ResourceSystem::GetTextureMapElementsCount(const std::string& name) const
 	{
 		auto textureMap = textureMaps.find(name);
 		auto textures = textureMap->second;
 		return textures.size();
 	}
+
 	void ResourceSystem::DeleteSharedTextureMap(const std::string& name)
 	{
 		auto textureMap = textureMaps.find(name);
@@ -116,11 +122,11 @@ namespace XYZEngine
 		textureMaps.erase(textureMap);
 	}
 
-	void ResourceSystem::LoadSound(const std::string& name, std::string sourcePath)
+	int ResourceSystem::LoadSound(const std::string& name, std::string sourcePath)
 	{
 		if (sounds.find(name) != sounds.end())
 		{
-			return;
+			return -1;
 		}
 
 		sf::SoundBuffer* newSound = new sf::SoundBuffer();
@@ -128,11 +134,15 @@ namespace XYZEngine
 		{
 			sounds.emplace(name, newSound);
 		}
+
+		return 0;
 	}
+
 	const sf::SoundBuffer* ResourceSystem::GetSound(const std::string& name) const
 	{
 		return sounds.find(name)->second;
 	}
+
 	void ResourceSystem::DeleteSound(const std::string& name)
 	{
 		auto soundPair = sounds.find(name);
@@ -163,6 +173,7 @@ namespace XYZEngine
 			DeleteSharedTexture(key);
 		}
 	}
+
 	void ResourceSystem::DeleteAllTextureMaps()
 	{
 		std::vector<std::string> keysToDelete;

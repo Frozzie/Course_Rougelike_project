@@ -1,6 +1,8 @@
+
 #include "pch.h"
 #include "InputComponent.h"
 #include "Logger.h"
+
 
 namespace XYZEngine
 {
@@ -32,6 +34,11 @@ namespace XYZEngine
 			horizontalAxis -= 1.0f;
 			LOG_INFO("Move left");
 		}
+
+		/*if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
+		{
+			
+		}*/
 	}
 	void InputComponent::Render()
 	{
